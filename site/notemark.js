@@ -92,8 +92,7 @@
     linesEl.innerHTML = out.join('');
   }
   function typeChar(ch) {
-    if (ch === ' ' && cur.type === 't-check' && /^\[x\]$/i.test(cur.text)) { cur.type = 't-check done'; cur.text = ''; render('cur'); return; }
-    if (ch === ' ' && cur.type === 'p') {
+    if (ch === ' ' && cur.type !== 't-code') {
       for (var i = 0; i < blockRules.length; i++) {
         if (blockRules[i][0].test(cur.text)) {
           cur.type = blockRules[i][1]; cur.text = '';
@@ -111,8 +110,9 @@
   function enter() {
     var reminder = /@(today|tomorrow|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday)( \d{1,2}(am|pm))?$/i;
     if (reminder.test(cur.text)) cur.text = cur.text.replace(reminder, '').replace(/\s+$/, '') + ' ⏰';
-    if (cur.type === 't-code' && cur.text === '') { cur.type = 'p'; render(); return; }
-    var keep = /t-check|t-code|t-bullet|t-quote/.test(cur.type) && cur.text !== '' ? cur.type.replace(' done', '') : 'p';
+    // Return on an empty checklist, bullet, quote or code line leaves the block, like Notes does.
+    if (/t-check|t-code|t-bullet|t-quote/.test(cur.type) && cur.text === '') { cur.type = 'p'; render(); return; }
+    var keep = /t-check|t-code|t-bullet|t-quote/.test(cur.type) ? cur.type.replace(' done', '') : 'p';
     lines.push(cur); cur = { type: keep, text: '' };
     if (lines.length > 11) lines.shift();
     render(lines.length - 1);
@@ -130,10 +130,10 @@
     '## Saturday\n',
     '[] Farmers market @saturday 9am\n',
     '[x] Return library books\n',
-    'Try the **new** bakery, the ==cardamom buns== :fire:\n',
-    '> Rest is productive too.\n',
-    '---',
-    '```npm run build\n\n',
+    'Try the **new** bakery, the ==cardamom buns== :fire:\n\n',
+    '> Rest is productive too.\n\n',
+    '--- ',
+    '``` npm run build\n\n',
     'Ask ~~Sam~~ Alex about *the* trip\n'
   ].join('');
   var si = 0, timer = null;
