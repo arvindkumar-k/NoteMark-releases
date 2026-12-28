@@ -158,6 +158,11 @@ body:has(#nm) { margin: 0; background: #fbf7ea; }
 #nm .ed-line.t-hr::after { content:""; position:absolute; left:0; right:0; top:10px; height:1px; background:#d9d2bd; }
 #nm .ed-line.t-bullet { padding-left: 22px; position: relative; }
 #nm .ed-line.t-bullet::before { content: "•"; position: absolute; left: 6px; color: var(--ink-2); }
+#nm .ed-line.t-dash, #nm .ed-line.t-num { padding-left: 22px; position: relative; }
+#nm .ed-line.t-dash::before { content: "–"; position: absolute; left: 5px; color: var(--ink-2); }
+#nm .ed-line.t-num::before { content: attr(data-n) "."; position: absolute; left: 3px; color: var(--ink-2); }
+#nm .ed-line.t-table { display: grid; grid-template-columns: 1fr 1fr; max-width: 340px; margin: 8px 0; border: 1px solid #d9d2bd; border-width: 1px 0 0 1px; }
+#nm .ed-line.t-table span { height: 25px; border: 1px solid #d9d2bd; border-width: 0 1px 1px 0; }
 #nm .ed-line mark { background: var(--hl-purple); border-radius: 3px; padding: 0 2px; color: inherit; }
 #nm .ed-line code { font-family: var(--mono); font-size: .9em; background: #f1ede1; padding: 1px 4px; border-radius: 4px; }
 #nm .ed-line a { color: #b7791f; text-decoration: underline; text-underline-offset: 2px; }
@@ -165,6 +170,21 @@ body:has(#nm) { margin: 0; background: #fbf7ea; }
 #nm .caret { display: inline-block; width: 2px; height: 1.15em; background: var(--gold-deep); vertical-align: -0.2em; margin-left: 1px; animation: nm-blink 1s steps(1) infinite; }
 @keyframes nm-blink { 50% { opacity: 0; } }
 #nm .ed-input { position: absolute; opacity: 0; pointer-events: none; left: 0; top: 0; width: 1px; height: 1px; }
+/* the / menu at the caret, styled like the app's */
+#nm .slash-pop {
+  position: absolute; z-index: 4; width: 270px; max-width: calc(100% - 24px); overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain;
+  background: #2a2620; border: 1px solid #3d382d; border-radius: 12px; padding: 6px; font-size: 14px; cursor: default;
+  box-shadow: 0 18px 44px -12px rgba(31,28,22,.5);
+}
+#nm .slash-pop[hidden] { display: none; }
+#nm .slash-pop::-webkit-scrollbar { display: none; }
+#nm .slash-pop div { height: 32px; margin-bottom: 2px; padding: 0 10px; border-radius: 7px; display: flex; gap: 10px; align-items: center; color: #e8e0c8; white-space: nowrap; cursor: pointer; }
+#nm .slash-pop div:last-child { margin-bottom: 0; }
+#nm .slash-pop div:hover { background: #3a352c; }
+#nm .slash-pop div.sel { background: var(--gold); color: var(--ink); font-weight: 600; }
+#nm .slash-pop i { font-style: normal; width: 22px; text-align: center; opacity: .8; }
+#nm .slash-pop small { margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--gold); }
+#nm .slash-pop div.sel small { color: inherit; opacity: .75; }
 #nm .play-hint {
   position: absolute; right: 16px; bottom: 14px; font-size: 12px; color: #9a937f; font-family: var(--mono);
   background: rgba(255,255,255,.9); border: 1px solid #ece6d3; border-radius: 8px; padding: 6px 10px; display: flex; gap: 8px; align-items: center;
